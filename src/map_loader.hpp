@@ -7,7 +7,7 @@
 class Actor;
 class Tile;
 
-std::vector<Tile> LoadTile(const std::string& filepath,const std::string& layerName);
-void LoadActor(const std::string& filepath,const std::string& layerName,std::vector<Actor> * const actors);
+void LoadTile(const std::string& filepath,const std::string& layerName,std::vector<Tile> *const tiles);
+void LoadActor(const std::string& filepath,const std::string& layerName,std::vector<Actor> *const actors);
 
 #endif

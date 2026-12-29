@@ -10,8 +10,7 @@ class Tile
 {
 private:
 
-    const ray::Texture2D *texture;
-
+    static inline ray::Texture2D texture;
 
     b2Polygon shape;
 
@@ -26,7 +25,7 @@ private:
 
 public:
 
-    Tile(const glm::vec2 p,const glm::vec2 texUV,const ray::Texture2D *tex);
+    Tile(const glm::vec2 p,const glm::vec2 texUV);
     ~Tile() = default;
 
     static void Init();

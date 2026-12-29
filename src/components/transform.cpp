@@ -13,12 +13,10 @@ Transform::Transform(Actor* a) : Component(a)
 
 void Transform::Start()
 {
-
+    std::cout << "Transform::Start()" << std::endl;
 }
 
 void Transform::Update()
 {
     position = actor->GetComponent<Collider>()->getPosition();
 }
-
-

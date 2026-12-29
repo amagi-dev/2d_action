@@ -1,11 +1,17 @@
 #include "actor.hpp"
 #include "components/component.hpp"
+#include "components/sprite_renderer.hpp"
 
 // INFO: ####################################################################
 // INFO: Actor
 // INFO: ####################################################################
 
 void Actor::Init()
+{
+
+}
+
+Actor::Actor()
 {
 
 }

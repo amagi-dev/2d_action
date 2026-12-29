@@ -5,6 +5,7 @@
 #include "components/component.hpp"
 
 #include <memory>
+#include <iostream>
 
 // INFO: ####################################################################
 // INFO: Actor
@@ -16,7 +17,6 @@ private:
     std::vector<std::shared_ptr<Component>> components;
 public:
 
-
     Actor();
     ~Actor() = default;
 
@@ -27,6 +27,7 @@ public:
         {
             if(dynamic_pointer_cast<T>(c))
             {
+                // std::cout << "Actor::AddComponent() component not found" << std::endl;
                 return nullptr;
             }
         }
@@ -45,7 +46,7 @@ public:
                 return dynamic_pointer_cast<T>(c);
             }
         }
-
+        // std::cout << "Actor::GetComponent() component not found" << std::endl;
         return nullptr;
     }
 

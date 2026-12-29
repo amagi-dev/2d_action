@@ -10,11 +10,13 @@
 
 SpriteRenderer::SpriteRenderer(Actor* a) : Renderer(a)
 {
-
+    texture = nullptr;
 }
 
 void SpriteRenderer::Start()
 {
+    SetTexture("asset/player.png");
+    // SetTexture("asset/sprite.png");
     transform = actor->GetComponent<Transform>();
 }
 
@@ -25,7 +27,7 @@ void SpriteRenderer::SetTexture(std::string filePath)
 
 void SpriteRenderer::Update()
 {
-
+    assert(texture != nullptr && "Texture is nullptr");
 }
 
 void SpriteRenderer::RenderUpdate()
@@ -39,7 +41,6 @@ void SpriteRenderer::RenderUpdate()
     DrawTexturePro(*texture,src,dest,(ray::Vector2){0,0},0,ray::WHITE);
 
     // DrawCircle(transform->position.x + (CELL_SCALED_SIZE / 2.0f),transform->position.y + (CELL_SCALED_SIZE / 2.0f),CELL_SCALED_SIZE / 2.0f,ray::RED);
-
     // std::cout << b2Body_GetPosition(actor->GetComponent<CircleCollider>()->bodyID).y<< std::endl;
 }
 

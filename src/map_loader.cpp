@@ -1,119 +1,94 @@
 #include "map_loader.hpp"
 
-
-#include "screen.hpp"
-
-#include <fstream>
 #include <vector>
 #include <iostream>
 
-#include <nlohmann/json.hpp>
-using nlohmann::json;
+#include <glm/glm.hpp>
 
-//
-// std::vector<Tile> LoadTile(const std::string& filepath,const std::string& layerName)
-// {
-//     // std::ifstream file(filepath);
-//     // json mapData = json::parse(file);
-//     //
-//     // std::vector<Tile> layerData;
-//     //
-//     // for(auto layer : mapData["layers"])
-//     // {
-//     //     if(std::string(layer["name"]) == layerName)
-//     //     {
-//     //         int cols = layer["gridCellsX"];
-//     //         int cellW = layer["gridCellWidth"];
-//     //         int cellH = layer["gridCellHeight"];
-//     //
-//     //         const auto& tiles = layer["data"];
-//     //
-//     //         for(size_t i = 0; i < tiles.size(); ++i)
-//     //         {
-//     //             int tileID = tiles[i];
-//     //             if (tileID == -1)
-//     //             {
-//     //                 continue;
-//     //             }
-//     //
-//     //             // std::cout<<std::string(layer["tileset"])<<std::endl; // DEBUG: check i   file name
-//     //
-//     //             // position
-//     //             int gridX = i % cols;
-//     //             int gridY = i / cols;
-//     //             float worldX = gridX * cellW;
-//     //             float worldY = gridY * cellH;
-//     //             glm::vec2 p = glm::vec2(worldX * CELL_SCALE,worldY * CELL_SCALE);
-//     //
-//     //             glm::vec2 size;
-//     //             std::string filePath = std::string("asset/") + std::string(layer["tileset"]);
-//     //             size.x = Renderer::GetTexture(filePath)->width;
-//     //             size.y = Renderer::GetTexture(filePath)->height;
-//     //
-//     //             int sheetCols = size.x / CELL_SIZE;
-//     //             int sheetRows = size.y / CELL_SIZE;
-//     //
-//     //             int tileX = tileID % sheetCols;
-//     //             int tileY = tileID / sheetCols;
-//     //             int pixelX = tileX * CELL_SIZE;
-//     //             int pixelY = tileY * CELL_SIZE;
-//     //
-//     //             glm::vec2 uv = glm::vec2(pixelX,pixelY);
-//     //
-//     //             layerData.push_back(Tile(p,uv,Renderer::GetTexture(filePath)));   // move
-//     //         }
-//     //     }
-//     // }
-//
-//     // return std::move(layerData);
-//     std::vector<Tile> layerData;
-// }
-//
-// void LoadActor(const std::string& filepath,const std::string& layerName,std::vector<Actor> * const actors)
-// {
-//     std::ifstream file(filepath);
-//     json mapData = json::parse(file);
-//
-//     for(auto layer : mapData["layers"])
-//     {
-//         if(std::string(layer["name"]) == layerName)
-//         {
-//             int cols = layer["gridCellsX"];
-//             int cellW = layer["gridCellWidth"];
-//             int cellH = layer["gridCellHeight"];
-//
-//             const auto& e = layer["entities"];
-//             for(size_t i = 0; i < e.size(); ++i)
-//             {
-//                 glm::vec2 pos = glm::vec2(e[i]["x"],e[i]["y"]);
-//                 std::string name = std::string(e[i]["name"]);
-//                 if(name == std::string("player"))
-//                 {
-//                     std::cout << "LoadActor() Player" <<pos.x <<" , "<< pos.y<< std::endl;
-//                     CreateActor(pos,&actors->emplace_back());   // move
-//                 }
-//                 else if(name == std::string("Enemy"))
-//                 {
-//                     // CreateActor(p,&actors->emplace_back());   // move
-//                 }
-//                 else if(name == std::string("NPC"))
-//                 {
-//                     // CreateActor(p,&actors->emplace_back());   // move
-//                 }
-//                 else if(name == std::string("Item"))
-//                 {
-//                     // CreateActor(p,&actors->emplace_back());   // move
-//                 }
-//                 else if(name == std::string("Obstacle"))
-//                 {
-//                     // CreateActor(p,&actors->emplace_back());   // move
-//                 }
-//                 else
-//                 {
-//                     std::cout << "[Eroor] LoadActor() unknown entity name: " << name << std::endl;
-//                 }
-//             }
-//         }
-//     }
-// }
+#include "tile.hpp"
+#include "actor.hpp"
+#include "create.hpp"
 
+#include <LDtkLoader/Level.hpp>
+#include <LDtkLoader/Project.hpp>
+
+void LoadTile(const std::string& filepath,const std::string& layerName,std::vector<Tile> *const tiles)
+{
+    ldtk::Project ldtk_project;
+
+    ldtk_project.loadFromFile("asset/debug.ldtk");
+    const auto& world = ldtk_project.getWorld();
+
+    // std::cout << "World name: " << world.getName() << std::endl;
+
+    const auto& level1 = world.getLevel("Level_1");
+    const auto& bg_layer = level1.getLayer("Stage");
+
+    std::cout << "Layer name: " << bg_layer.getName() << std::endl;
+    int i = 0;
+    for(const auto& tile : bg_layer.allTiles())
+    {
+        // std::cout << "Tile " << i++ << std::endl;
+        // std::cout << "posiiton : " << tile.getPosition().x << " , " << tile.getPosition().y << std::endl;
+        // std::cout << "global posiiton : " << tile.getWorldPosition().x << " , " << tile.getWorldPosition().y << std::endl;
+        // std::cout << "cell size : " << tile.getTextureRect().width <<" , "<< tile.getTextureRect().height << std::endl;
+        // std::cout << "sprite uv : " << tile.getTextureRect().x <<" , "<< tile.getTextureRect().y << std::endl;
+        // std::cout<<std::endl;
+        //
+        Tile t(glm::vec2(tile.getWorldPosition().x,tile.getWorldPosition().y),glm::vec2(tile.getTextureRect().x,tile.getTextureRect().y));
+        tiles->push_back(t);
+    }
+    // std::cout << "Layer size: " << bg_layer.allTiles().size() << std::endl;
+}
+
+void LoadActor(const std::string& filepath,const std::string& layerName,std::vector<Actor> *const actors)
+{
+    ldtk::Project ldtk_project;
+
+    ldtk_project.loadFromFile("asset/debug.ldtk");
+    const auto& world = ldtk_project.getWorld();
+
+    // std::cout << "World name: " << world.getName() << std::endl;
+
+    const auto& level1 = world.getLevel("Level_1");
+    const auto& layer = level1.getLayer("Entity");
+
+    // std::cout << "Layer name: " << layer.getName() << std::endl;
+    // int i = 0;
+    for(const auto& entity : layer.allEntities())
+    {
+
+        // std::cout << "entity name : " << entity.getName() << std::endl;
+        // std::cout << "posiiton : " << entity.getPosition().x << " , " << entity.getPosition().y << std::endl;
+        // std::cout << "global posiiton : " << entity.getWorldPosition().x << " , " << entity.getWorldPosition().y << std::endl;
+        // std::cout << "cell size : " << entity.getTextureRect().width <<" , "<< entity.getTextureRect().height << std::endl;
+        // std::cout << "sprite uv : " << entity.getTextureRect().x <<" , "<< entity.getTextureRect().y << std::endl;
+        // std::cout<<std::endl;
+
+        if(entity.getName() == std::string("Player"))
+        {
+            // std::cout<<"ああああああああ"<<std::endl;
+            actors->push_back(Actor());
+
+            CreatePlayer(&actors->back(),glm::vec2(entity.getWorldPosition().x,entity.getWorldPosition().y));
+            // std::cout<<"いいいいいいいいいいいいいいいい"<<std::endl;
+        }
+        else if(entity.getName() == std::string("Enemy"))
+        {
+            // actors->push_back(Actor(entity.getWorldPosition().x,entity.getWorldPosition().y));
+        }
+        else if(entity.getName() == std::string("NPC"))
+        {
+            // actors->push_back(Actor(entity.getWorldPosition().x,entity.getWorldPosition().y));
+        }
+        else
+        {
+            std::cout << "Unknown entity type: " << entity.getName() << std::endl;
+        }
+
+
+
+        // actors->push_back(Actor(entity.getWorldPosition().x,entity.getWorldPosition().y));
+    }
+    // std::cout << "Layer size: " << bg_layer.allTiles().size() << std::endl;
+}

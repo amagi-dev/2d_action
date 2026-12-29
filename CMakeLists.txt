@@ -86,6 +86,7 @@ target_precompile_headers(${PROJECT} PRIVATE
 # added
 target_link_libraries(${PROJECT} PRIVATE "box2d")
 target_link_libraries(${PROJECT} PRIVATE "raylib")
+target_link_libraries(${PROJECT} PRIVATE "LDtkLoader")
 
 # required
 target_link_libraries(${PROJECT} PRIVATE "GL")

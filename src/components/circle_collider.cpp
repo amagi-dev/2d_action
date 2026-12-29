@@ -4,6 +4,9 @@
 #include "../actor.hpp"
 
 #include "transform.hpp"
+
+
+#include <iostream>
 // INFO: ####################################################################
 // INFO: CircleCollider
 // INFO: ####################################################################
@@ -14,7 +17,10 @@ CircleCollider::CircleCollider(Actor* a) : Collider(a)
 
 void CircleCollider::Start()
 {
+    std::cout << "CircleCollider::Start() pos: " << std::endl;
     auto t = actor->GetComponent<Transform>()->position;
+    std::cout << "CircleCollider::Start() pos: " << std::endl;
+
 
     bodyDef = b2DefaultBodyDef();
     bodyDef.type = b2_dynamicBody;
