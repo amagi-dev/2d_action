@@ -19,25 +19,35 @@ set(SRC_RESOURCE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/asset")
 # source path
 set(SOURCE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/src")
 
+file(GLOB_RECURSE SOURCE_LIST CONFIGURE_DEPENDS "${SOURCE_PATH}/*.cpp")
+
+
 # exeute build
-add_executable(${PROJECT}
-
-    "${SOURCE_PATH}/entities.cpp"
-    "${SOURCE_PATH}/entities.hpp"
-
-    "${SOURCE_PATH}/map_loader.cpp"
-    "${SOURCE_PATH}/map_loader.hpp"
-
-
-    "${SOURCE_PATH}/main.cpp"
-
-    "${SOURCE_PATH}/screen.hpp"
-
-    "${SOURCE_PATH}/helper.hpp"
-    "${SOURCE_PATH}/systems.hpp"
-    "${SOURCE_PATH}/actors.hpp"
-
-    "${SOURCE_PATH}/scripts/PlayerController.hpp"
+add_executable(${PROJECT} "${SOURCE_LIST}"
+    #
+    #
+    # "${SOURCE_PATH}/map_loader.cpp"
+    # "${SOURCE_PATH}/map_loader.hpp"
+    #
+    #
+    # "${SOURCE_PATH}/component.cpp"
+    # "${SOURCE_PATH}/component.hpp"
+    #
+    # "${SOURCE_PATH}/collider.cpp"
+    # "${SOURCE_PATH}/collider.hpp"
+    #
+    # "${SOURCE_PATH}/tile.cpp"
+    # "${SOURCE_PATH}/tile.hpp"
+    #
+    # "${SOURCE_PATH}/main.cpp"
+    # "${SOURCE_PATH}/screen.hpp"
+    # "${SOURCE_PATH}/helper.hpp"
+    # "${SOURCE_PATH}/systems.hpp"
+    #
+    # "${SOURCE_PATH}/actor.hpp"
+    # "${SOURCE_PATH}/actor.cpp"
+    #
+    # "${SOURCE_PATH}/scripts/PlayerController.hpp"
 )
 #
 # target_include_directories(${PROJECT} PRIVATE

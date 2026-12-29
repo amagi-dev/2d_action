@@ -5,7 +5,7 @@ namespace ray
     #include <raylib.h>
 };
 
-#include "entities.hpp"
+// #include "entities.hpp"
 #include "screen.hpp"
 #include <iostream>
 
@@ -118,9 +118,12 @@ namespace ray
 int main()
 {
     // init
+    // ray::SetConfigFlags(ray::FLAG_VSYNC_HINT);
     ray::InitWindow(windowSize.x,windowSize.y,"Shooting");  // init window
     ray::SetWindowSize(windowSize.x,windowSize.y);          // set window size
-    ray::SetConfigFlags(ray::FLAG_WINDOW_RESIZABLE);        // resize event
+    ray::SetWindowPosition((3840 / 2) - (windowSize.x / 2),2160 / 2 - (windowSize.y / 2));          // set window size
+                                                                                                    //
+    // ray::SetConfigFlags(ray::FLAG_WINDOW_RESIZABLE);        // resize event
 
     // render texture
     ray::RenderTexture2D target = ray::LoadRenderTexture((int)windowSize.x,(int)windowSize.y);
@@ -142,23 +145,23 @@ int main()
     camera.zoom = 1.0f;     // zoom
     // std::vector<Actor> actors;
 
-    InitEntities();
-
-
-    std::vector<Tile> tiles = LoadTile("asset/debug.json","stage");
-    std::vector<Actor> actors;
-
-    LoadActor("asset/debug.json","entities",&actors);
-
-    for(auto& actor : actors)
-    {
-        actor.Start();
-    }
-
+    // InitEntities();
+    //
+    // std::vector<Tile> tiles = LoadTile("asset/debug.json","stage");
+    // std::vector<Actor> actors;
+    //
+    // LoadActor("asset/debug.json","entities",&actors);
+    //
+    // for(auto& actor : actors)
+    // {
+    //     actor.Start();
+    // }
+    //
 
     while(!ray::WindowShouldClose())
     {
         ray::SetWindowSize(windowSize.x,windowSize.y);
+        ray::SetWindowPosition((3840 / 2) - (windowSize.x / 2),2160 / 2 - (windowSize.y / 2));          // set window size
 
         /*############################################################
         #         Draw to the render texture
@@ -186,26 +189,27 @@ int main()
             }
         }
 
-
-        for(const auto& tile : tiles)
-        {
-            tile.Render();
-        }
-
-        for(auto& actor : actors)
-        {
-            actor.Update();
-        }
-
-        for(auto& actor : actors)
-        {
-            // std::cout << "actor.RenderUpdate() begin "<< std::endl;
-            actor.RenderUpdate();
-        }
-
-        Collider::WorldUpdate();
+        int a = 0;
+        std::cout << "camera.zoom: " << camera.zoom << std::endl;
+        // for(const auto& tile : tiles)
+        // {
+        //     tile.Render();
+        // }
+        //
+        // for(auto& actor : actors)
+        // {
+        //     actor.Update();
+        // }
+        //
+        // for(auto& actor : actors)
+        // {
+        //     actor.RenderUpdate();
+        // }
+        //
+        // Collider::WorldUpdate();
         ray::EndTextureMode();
         ray::EndMode2D();
+
         /*############################################################
         #         Draw to the render texture to the screen
         ############################################################*/
