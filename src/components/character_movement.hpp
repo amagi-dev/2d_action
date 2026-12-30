@@ -3,6 +3,7 @@
 
 #include "component.hpp"
 
+class Actor;
 class CharacterMovement : public Component
 {
 public:

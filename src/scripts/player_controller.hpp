@@ -8,20 +8,25 @@
  class CharacterMovement;
  class Transform;
 
- #include "../components/component.hpp"
- class PlayerController : public Component
- {
- public:
+ #include "../components/script.hpp"
 
-     PlayerController(Actor* a);
+class Entity;
+class PlayerController : public Script
+{
+public:
+
+    PlayerController(Actor* a);
+
+    std::shared_ptr<CharacterMovement> movement;
+    std::shared_ptr<Transform> transform;
+
+    void Start()override;
+    void Update()override;
 
 
-     std::shared_ptr<CharacterMovement> movement;
-     std::shared_ptr<Transform> transform;
+    virtual void onCollisionEnter(Entity* other);
 
-     void Start()override;
-     void Update()override;
- };
+};
 
 
 #endif

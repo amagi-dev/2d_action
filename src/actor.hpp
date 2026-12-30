@@ -15,6 +15,7 @@ class Actor : public Entity
 private:
 
     std::vector<std::shared_ptr<Component>> components;
+    std::vector<std::shared_ptr<Actor>> childs;
 public:
 
     Actor();
@@ -27,7 +28,6 @@ public:
         {
             if(dynamic_pointer_cast<T>(c))
             {
-                // std::cout << "Actor::AddComponent() component not found" << std::endl;
                 return nullptr;
             }
         }
@@ -46,35 +46,30 @@ public:
                 return dynamic_pointer_cast<T>(c);
             }
         }
-        // std::cout << "Actor::GetComponent() component not found" << std::endl;
         return nullptr;
     }
+
+
+
+    void AddChild(std::shared_ptr<Actor> actor)
+    {
+        childs.push_back(actor);
+    }
+
+    std::vector<std::shared_ptr<Actor>>* getChilds()
+    {
+        return &childs;
+    }
+
+
+    void SetColiderEvent_Enter(Entity* ac);
+
 
     void Init();
     void Start();
     void Update();
     void RenderUpdate();
 };
-
-
-
-//
-// #include "screen.hpp"
-// #include "scripts/PlayerController.hpp"
-//
-// void CreateActor(const glm::vec2 p,Actor* actor)
-// {
-//     actor->AddComponent<Transform>()->position = p * glm::vec2(CELL_SCALE,CELL_SCALE);
-//     actor->AddComponent<CircleCollider>();
-//     actor->AddComponent<SpriteRenderer>();
-//     actor->AddComponent<CharacterMovement>();
-//
-//     actor->AddComponent<PlayerController>();
-//
-//     actor->tag = Tag::Player;
-// }
-//
-
 #endif
 
 

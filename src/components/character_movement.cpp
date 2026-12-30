@@ -3,8 +3,8 @@
 
 #include "collider.hpp"
 #include "transform.hpp"
-
 #include "../actor.hpp"
+#include <cmath>
 
 // INFO: ####################################################################
 // INFO: CharacterMovement
@@ -22,14 +22,9 @@ void CharacterMovement::Start()
 
 void CharacterMovement::Update()
 {
-
     b2Body_SetLinearVelocity(actor->GetComponent<Collider>()->bodyID,b2Vec2{velocity.x,velocity.y});
+    glm::vec2 pos = (glm::ivec2)glm::vec2(std::lround(b2Body_GetPosition(actor->GetComponent<Collider>()->bodyID).x),std::lround(b2Body_GetPosition(actor->GetComponent<Collider>()->bodyID).y));
 
-    glm::vec2 pos = glm::vec2(b2Body_GetPosition(actor->GetComponent<Collider>()->bodyID).x,b2Body_GetPosition(actor->GetComponent<Collider>()->bodyID).y);
     actor->GetComponent<Transform>()->position = pos;
-
-
-    // std::cout<<pos.y<<std::endl;
-    // std::cout << "CharacterMovement::Update() pos: " << pos.x << "," << pos.y << std::endl;
 }
 

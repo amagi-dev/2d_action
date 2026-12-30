@@ -14,13 +14,10 @@ namespace ray
 #include "components/collider.hpp"
 #include "components/renderer.hpp"
 
-
-
-
 int main()
 {
     // init
-    // ray::SetConfigFlags(ray::FLAG_VSYNC_HINT);
+    ray::SetConfigFlags(ray::FLAG_VSYNC_HINT);
     ray::InitWindow(windowSize.x,windowSize.y,"Shooting");  // init window
     ray::SetWindowSize(windowSize.x,windowSize.y);          // set window size
     ray::SetWindowPosition((3840 / 2) - (windowSize.x / 2),2160 / 2 - (windowSize.y / 2));          // set window size
@@ -49,7 +46,7 @@ int main()
     Tile::Init();
 
 
-    std::vector<Actor> actors;
+    std::vector<std::shared_ptr<Actor>> actors;
     std::vector<Tile> tiles;
 
     LoadTile("asset/debug.json","stage",&tiles);
@@ -59,14 +56,24 @@ int main()
 
     for(auto& actor : actors)
     {
-        actor.Start();
+        actor->Start();
     }
+
+
+
+    for(auto& tile : tiles)
+    {
+        tile.Start();
+    }
+
+    std::cout<<"っっっっっっｑ"<<std::endl;
+
+
+    ray::SetWindowSize(windowSize.x,windowSize.y);
+    ray::SetWindowPosition((3840 / 2) - (windowSize.x / 2),2160 / 2 - (windowSize.y / 2));          // set window size
 
     while(!ray::WindowShouldClose())
     {
-        ray::SetWindowSize(windowSize.x,windowSize.y);
-        ray::SetWindowPosition((3840 / 2) - (windowSize.x / 2),2160 / 2 - (windowSize.y / 2));          // set window size
-
         /*############################################################
         #         Draw to the render texture
         ############################################################*/
@@ -81,15 +88,13 @@ int main()
 
         for(auto& actor : actors)
         {
-            actor.Update();
+            actor->Update();
         }
 
         for(auto& actor : actors)
         {
-            actor.RenderUpdate();
+            actor->RenderUpdate();
         }
-
-
 
         Collider::WorldUpdate();
 

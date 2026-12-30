@@ -33,7 +33,7 @@
     extern inline const int CELL_SIZE = 8;                        // cell size
     extern inline const glm::ivec2 windowSize = {2560,1440};                      // window size
     extern inline const int CELL_SCALE = (int)(windowSize.y / screenBaseSize.y);  // cell size scale for window size
-    extern inline const int CELL_SCALED_SIZE = CELL_SIZE * CELL_SCALE;
+    extern inline const int CELL_SCALED_SIZE = (int)CELL_SIZE * (int)CELL_SCALE;
 #else
 
     extern inline const glm::ivec2 screenBaseSize = {512,288};    // basic

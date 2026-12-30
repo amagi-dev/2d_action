@@ -1,14 +1,13 @@
 #include "player_controller.hpp"
 
-
-
 #include "../components/sprite_renderer.hpp"
 #include "../components/character_movement.hpp"
 #include "../components/transform.hpp"
 
 #include "../actor.hpp"
+#include "../entity.hpp"
 
-PlayerController::PlayerController(Actor* a) : Component(a)
+PlayerController::PlayerController(Actor* a) : Script(a)
 {
 
 }
@@ -20,21 +19,33 @@ void PlayerController::Start()
     actor->GetComponent<SpriteRenderer>()->SetTexture("asset/player.png");
 }
 
+void PlayerController::onCollisionEnter(Entity* other)
+{
+    // std::cout << "Player collided with " << std::endl;
+}
+
 void PlayerController::Update()
 {
-    float speed = 20;
+    float speed = 300;
     glm::vec2 move = glm::vec2(0.0f,0.0f);
-    move.y = 9.8f;
+    // move.y = 9.8f * 40;
 
     if(ray::IsKeyDown(ray::KEY_D))
     {
         move.x = speed;
-        // std::cout << "PlayerController::Update() KEY_D" << std::endl;
     }
     else if(ray::IsKeyDown(ray::KEY_A))
     {
         move.x = -speed;
-        // std::cout << "PlayerController::Update() KEY_A" << std::endl;
+    }
+
+    if(ray::IsKeyDown(ray::KEY_W))
+    {
+        move.y = -speed;
+    }
+    else if(ray::IsKeyDown(ray::KEY_S))
+    {
+        move.y = speed;
     }
 
     movement->velocity = move;

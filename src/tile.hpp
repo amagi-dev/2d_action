@@ -1,12 +1,14 @@
 #ifndef ___TILE_HPP___
 #define ___TILE_HPP___
 
+#include "entity.hpp"
+
 namespace ray
 {
     #include <raylib.h>
 };
 
-class Tile
+class Tile : public Entity
 {
 private:
 
@@ -23,11 +25,13 @@ private:
     glm::vec2 position;
     glm::vec2 uv;
 
+
 public:
 
     Tile(const glm::vec2 p,const glm::vec2 texUV);
-    ~Tile() = default;
+    virtual ~Tile() = default;
 
+    void Start();
     static void Init();
     void Render()const;
 

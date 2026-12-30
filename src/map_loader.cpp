@@ -21,10 +21,10 @@ void LoadTile(const std::string& filepath,const std::string& layerName,std::vect
 
     // std::cout << "World name: " << world.getName() << std::endl;
 
-    const auto& level1 = world.getLevel("Level_1");
+    const auto& level1 = world.getLevel(0);
     const auto& bg_layer = level1.getLayer("Stage");
 
-    std::cout << "Layer name: " << bg_layer.getName() << std::endl;
+    // std::cout << "Layer name: " << bg_layer.getName() << std::endl;
     int i = 0;
     for(const auto& tile : bg_layer.allTiles())
     {
@@ -41,7 +41,7 @@ void LoadTile(const std::string& filepath,const std::string& layerName,std::vect
     // std::cout << "Layer size: " << bg_layer.allTiles().size() << std::endl;
 }
 
-void LoadActor(const std::string& filepath,const std::string& layerName,std::vector<Actor> *const actors)
+void LoadActor(const std::string& filepath,const std::string& layerName,std::vector<std::shared_ptr<Actor>> *const actors)
 {
     ldtk::Project ldtk_project;
 
@@ -50,7 +50,7 @@ void LoadActor(const std::string& filepath,const std::string& layerName,std::vec
 
     // std::cout << "World name: " << world.getName() << std::endl;
 
-    const auto& level1 = world.getLevel("Level_1");
+    const auto& level1 = world.getLevel(0);
     const auto& layer = level1.getLayer("Entity");
 
     // std::cout << "Layer name: " << layer.getName() << std::endl;
@@ -68,9 +68,9 @@ void LoadActor(const std::string& filepath,const std::string& layerName,std::vec
         if(entity.getName() == std::string("Player"))
         {
             // std::cout<<"ああああああああ"<<std::endl;
-            actors->push_back(Actor());
+            actors->push_back(std::make_shared<Actor>());
 
-            CreatePlayer(&actors->back(),glm::vec2(entity.getWorldPosition().x,entity.getWorldPosition().y));
+            CreatePlayer(actors->back(),glm::vec2(entity.getWorldPosition().x,entity.getWorldPosition().y));
             // std::cout<<"いいいいいいいいいいいいいいいい"<<std::endl;
         }
         else if(entity.getName() == std::string("Enemy"))
@@ -85,8 +85,6 @@ void LoadActor(const std::string& filepath,const std::string& layerName,std::vec
         {
             std::cout << "Unknown entity type: " << entity.getName() << std::endl;
         }
-
-
 
         // actors->push_back(Actor(entity.getWorldPosition().x,entity.getWorldPosition().y));
     }

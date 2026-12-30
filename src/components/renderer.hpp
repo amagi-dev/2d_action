@@ -8,6 +8,7 @@ namespace ray
     #include <raylib.h>
 };
 
+class Actor;
 class Renderer : public Component
 {
 private:
