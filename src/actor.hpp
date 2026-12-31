@@ -19,6 +19,8 @@ private:
 public:
 
     Actor();
+
+
     ~Actor() = default;
 
     template<typename T>
@@ -51,18 +53,7 @@ public:
 
 
 
-    void AddChild(std::shared_ptr<Actor> actor)
-    {
-        childs.push_back(actor);
-    }
-
-    std::vector<std::shared_ptr<Actor>>* getChilds()
-    {
-        return &childs;
-    }
-
-
-    void SetColiderEvent_Enter(Entity* ac);
+    virtual void OnCollisionEnter(Entity *other)override;
 
 
     void Init();

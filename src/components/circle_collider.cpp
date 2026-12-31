@@ -44,7 +44,7 @@ void CircleCollider::Start()
     shapeID = b2CreateCircleShape(bodyID,&shapeDef,&circle);    // create collision
     b2Shape_SetFriction(shapeID,0.0f);
 
-    b2Body_SetUserData(bodyID,actor);   // set user data
+    b2Body_SetUserData(bodyID,this);   // set user data
 }
 
 void CircleCollider::Update()

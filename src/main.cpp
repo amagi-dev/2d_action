@@ -45,8 +45,7 @@ int main()
     Renderer::Init();
     Tile::Init();
 
-
-    std::vector<std::shared_ptr<Actor>> actors;
+    std::vector<std::unique_ptr<Actor>> actors;
     std::vector<Tile> tiles;
 
     LoadTile("asset/debug.json","stage",&tiles);
@@ -66,7 +65,6 @@ int main()
         tile.Start();
     }
 
-    std::cout<<"っっっっっっｑ"<<std::endl;
 
 
     ray::SetWindowSize(windowSize.x,windowSize.y);

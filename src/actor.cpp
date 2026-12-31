@@ -2,6 +2,7 @@
 #include "components/script.hpp"
 #include "components/component.hpp"
 #include "components/sprite_renderer.hpp"
+#include "entity.hpp"
 #include <memory>
 
 // INFO: ####################################################################
@@ -13,7 +14,7 @@ void Actor::Init()
 
 }
 
-Actor::Actor()
+Actor::Actor() : Entity(Entity::Type::Actor)
 {
 
 }
@@ -41,25 +42,15 @@ void Actor::RenderUpdate()
     }
 }
 
-// collider event for entered
-void Actor::SetColiderEvent_Enter(Entity* ac)
-{
-    std::cout << "Actor::SetColiderEvent_Enter() begin " << std::endl;
-    std::vector<std::shared_ptr<Script>> scripts;
 
-    for(auto& c : components)
+void Actor::OnCollisionEnter(Entity *other)
+{
+    for (auto& component : components)
     {
-        if(dynamic_pointer_cast<Script>(c))
+        if (auto* script = dynamic_cast<Script*>(component.get()))
         {
-            scripts.push_back(dynamic_pointer_cast<Script>(c));
+            script->OnCollisionEnter(other);
         }
     }
-
-
-    for(auto& c : scripts)
-    {
-        c->onColliderEnter(ac);
-    }
-
-
 }
+

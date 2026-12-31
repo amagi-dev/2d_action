@@ -11,7 +11,7 @@
 // INFO: Tile
 // INFO: ####################################################################
 
-Tile::Tile(const glm::vec2 p,const glm::vec2 texUV) : Entity(),position(p),uv(texUV)
+Tile::Tile(const glm::vec2 p,const glm::vec2 texUV) : Entity(Type::Tile),position(p),uv(texUV)
 {
     position = (glm::ivec2)(p * glm::vec2(CELL_SCALE,CELL_SCALE));
     bodyDef = b2DefaultBodyDef();

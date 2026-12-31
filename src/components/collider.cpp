@@ -37,7 +37,6 @@ void Collider::WorldUpdate()
     b2ContactEvents contactEvents = b2World_GetContactEvents(worldID);
     for(int i = 0; i < contactEvents.beginCount; i++)
     {
-
         const b2ContactBeginTouchEvent& ev = contactEvents.beginEvents[i];
 
         b2BodyId bodyA = b2Shape_GetBody(ev.shapeIdA);
@@ -46,17 +45,11 @@ void Collider::WorldUpdate()
         Entity *a = (Entity*)(b2Body_GetUserData(bodyA));
         Entity *b = (Entity*)(b2Body_GetUserData(bodyB));
 
-        if(dynamic_cast<Actor*>(a))
+        if((a != nullptr) && (b != nullptr))
         {
-            ((Actor*)a)->SetColiderEvent_Enter(b);
+            a->OnCollisionEnter(b);
+            b->OnCollisionEnter(a);
         }
-
-        if(dynamic_cast<Actor*>(b))
-        {
-            ((Actor*)b)->SetColiderEvent_Enter(a);
-        }
-
-
     }
 }
 

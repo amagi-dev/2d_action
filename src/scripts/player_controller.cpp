@@ -19,9 +19,13 @@ void PlayerController::Start()
     actor->GetComponent<SpriteRenderer>()->SetTexture("asset/player.png");
 }
 
-void PlayerController::onCollisionEnter(Entity* other)
+void PlayerController::OnCollisionEnter(Entity* other)
 {
-    // std::cout << "Player collided with " << std::endl;
+    if( other->type == Entity::Type::Tile)
+    {
+        std::cout << "Player collided with a tile!" << std::endl;
+    }
+
 }
 
 void PlayerController::Update()

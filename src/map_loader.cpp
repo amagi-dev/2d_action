@@ -41,7 +41,7 @@ void LoadTile(const std::string& filepath,const std::string& layerName,std::vect
     // std::cout << "Layer size: " << bg_layer.allTiles().size() << std::endl;
 }
 
-void LoadActor(const std::string& filepath,const std::string& layerName,std::vector<std::shared_ptr<Actor>> *const actors)
+void LoadActor(const std::string& filepath,const std::string& layerName,std::vector<std::unique_ptr<Actor>> *const actors)
 {
     ldtk::Project ldtk_project;
 
@@ -68,9 +68,9 @@ void LoadActor(const std::string& filepath,const std::string& layerName,std::vec
         if(entity.getName() == std::string("Player"))
         {
             // std::cout<<"ああああああああ"<<std::endl;
-            actors->push_back(std::make_shared<Actor>());
+            actors->push_back(std::make_unique<Actor>());
 
-            CreatePlayer(actors->back(),glm::vec2(entity.getWorldPosition().x,entity.getWorldPosition().y));
+            CreatePlayer(actors->back().get(),glm::vec2(entity.getWorldPosition().x,entity.getWorldPosition().y));
             // std::cout<<"いいいいいいいいいいいいいいいい"<<std::endl;
         }
         else if(entity.getName() == std::string("Enemy"))

@@ -4,7 +4,7 @@
 #include "actor.hpp"
 
 
-void CreatePlayer(std::shared_ptr<Actor> actor,glm::vec2 pos);
+void CreatePlayer(Actor *actor,glm::vec2 pos);
 
 
 #endif

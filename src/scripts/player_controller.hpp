@@ -24,7 +24,7 @@ public:
     void Update()override;
 
 
-    virtual void onCollisionEnter(Entity* other);
+    virtual void OnCollisionEnter(Entity* other)override;
 
 };
 
