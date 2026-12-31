@@ -12,9 +12,11 @@ class Collider : public Component
 {
 public:
 
+
+
+
     inline static b2WorldId worldID;
     inline static b2WorldDef worldDef;
-
 
     b2BodyDef bodyDef;
     b2BodyId bodyID;
@@ -32,6 +34,10 @@ public:
 
     Collider(Actor *a);
     virtual ~Collider() = default;
+
+
+    void SetTrigger_Enable();
+
 };
 
 #endif

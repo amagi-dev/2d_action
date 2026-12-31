@@ -9,9 +9,9 @@ public:
 
     enum class Type
     {
-        Actor,
-        Tile,
-        None,
+        Actor = 0,
+        Tile = 1,
+        None = 99,
     };
 
 protected:
@@ -25,7 +25,15 @@ public:
 
     virtual ~Entity() = default;
 
-    virtual void OnCollisionEnter(Entity *other){   };
+    virtual void OnColliderEnter(Entity *other){   };
+    virtual void OnColliderStay(Entity *other){   };
+    virtual void OnColliderEnd(Entity *other){   };
+
+    virtual void OnTriggerEnter(Entity *other){   };
+    virtual void OnTriggerStay(Entity *other){   };
+    virtual void OnTriggerEnd(Entity *other){   };
+
+
 };
 
 

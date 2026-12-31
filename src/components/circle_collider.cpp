@@ -12,6 +12,8 @@
 // INFO: ####################################################################
 CircleCollider::CircleCollider(Actor* a) : Collider(a)
 {
+    shapeDef = b2DefaultShapeDef();
+    shapeDef.isSensor = false;
 
 }
 
@@ -23,18 +25,13 @@ void CircleCollider::Start()
     bodyDef.type = b2_dynamicBody;
     bodyDef.position = b2Vec2{t.x,t.y};     // init position
     bodyDef.fixedRotation = true;           // disable rotation (for v3.x)
-    // b2ShapeDef sensorDef = b2DefaultShapeDef();
-    // sensorDef.isSensor = true;
-    // sensorDef.enableSensorEvents = true; //boot/
-    // b2CreatePolygonShape(triggerBodyId, &sensorDef, &box);
-
-
-
+                                            //
     bodyID = b2CreateBody(Collider::worldID,&bodyDef);
-    shapeDef = b2DefaultShapeDef();
 
-    shapeDef.enableContactEvents = true; // Begin / End タッチイベント用
-    shapeDef.enableHitEvents = true;     // Hit イベント用
+    shapeDef.enableContactEvents = true;    //
+    shapeDef.enableSensorEvents = true;     //
+    shapeDef.enableHitEvents = true;        //
+
 
     // origin to center
     circle = (b2Circle){
@@ -44,7 +41,7 @@ void CircleCollider::Start()
     shapeID = b2CreateCircleShape(bodyID,&shapeDef,&circle);    // create collision
     b2Shape_SetFriction(shapeID,0.0f);
 
-    b2Body_SetUserData(bodyID,this);   // set user data
+    b2Body_SetUserData(bodyID,actor);   // set user data
 }
 
 void CircleCollider::Update()

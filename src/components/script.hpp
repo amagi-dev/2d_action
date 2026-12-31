@@ -15,7 +15,14 @@ public:
 
     virtual void Start() = 0;
     virtual void Update() = 0;
-    virtual void OnCollisionEnter(Entity *other);
+
+    virtual void OnColliderEnter(Entity *other);
+    virtual void OnColliderStay(Entity *other);
+    virtual void OnColliderEnd(Entity *other);
+
+    virtual void OnTriggerEnter(Entity *other);
+    virtual void OnTriggerStay(Entity *other);
+    virtual void OnTriggerEnd(Entity *other);
 
 
 };

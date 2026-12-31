@@ -15,9 +15,9 @@ class Actor : public Entity
 private:
 
     std::vector<std::shared_ptr<Component>> components;
-    std::vector<std::shared_ptr<Actor>> childs;
 public:
 
+    std::vector<std::unique_ptr<Actor>> childs;
     Actor();
 
 
@@ -51,10 +51,18 @@ public:
         return nullptr;
     }
 
+    inline void AddChild()
+    {
+        childs.push_back(std::make_unique<Actor>());
+    }
 
+    virtual void OnColliderEnter(Entity *other) override;
+    virtual void OnColliderStay(Entity *other) override;
+    virtual void OnColliderEnd(Entity *other) override;
 
-    virtual void OnCollisionEnter(Entity *other)override;
-
+    virtual void OnTriggerEnter(Entity *other) override;
+    virtual void OnTriggerStay(Entity *other) override;
+    virtual void OnTriggerEnd(Entity *other) override;
 
     void Init();
     void Start();

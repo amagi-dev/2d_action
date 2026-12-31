@@ -3,6 +3,8 @@
 
 #include "entity.hpp"
 
+#include <iostream>
+
 namespace ray
 {
     #include <raylib.h>
@@ -27,7 +29,12 @@ private:
 
 
 public:
-
+    //
+    // virtual void OnCollisionEnter(Entity *other)override
+    // {
+    //     std::cout << "Tile collided with something!" << std::endl;
+    // }
+    //
     Tile(const glm::vec2 p,const glm::vec2 texUV);
     virtual ~Tile() = default;
 

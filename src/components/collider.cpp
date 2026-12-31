@@ -4,10 +4,12 @@
 #include "../tile.hpp"
 #include "script.hpp"
 
+#include <box2d/types.h>
 #include <iostream>
 
 #include "../scripts/player_controller.hpp"
 #include <memory>
+
 // INFO: ####################################################################
 // INFO: Collider
 // INFO: ####################################################################
@@ -23,11 +25,16 @@ void Collider::Init()
     worldID = b2CreateWorld(&Collider::worldDef);
 }
 
-
 glm::vec2 Collider::getPosition()const
 {
     b2Pos pos = b2Body_GetPosition(bodyID);
     return glm::vec2(pos.x,pos.y);
+}
+
+
+void Collider::SetTrigger_Enable()
+{
+    shapeDef.isSensor = true;
 }
 
 void Collider::WorldUpdate()
@@ -47,9 +54,70 @@ void Collider::WorldUpdate()
 
         if((a != nullptr) && (b != nullptr))
         {
-            a->OnCollisionEnter(b);
-            b->OnCollisionEnter(a);
+            a->OnColliderEnter(b);
+            b->OnColliderEnter(a);
         }
     }
+
+    for(int i = 0; i < contactEvents.endCount; i++)
+    {
+        const b2ContactEndTouchEvent& ev = contactEvents.endEvents[i];
+
+        b2BodyId bodyA = b2Shape_GetBody(ev.shapeIdA);
+        b2BodyId bodyB = b2Shape_GetBody(ev.shapeIdB);
+
+        Entity *a = (Entity*)(b2Body_GetUserData(bodyA));
+        Entity *b = (Entity*)(b2Body_GetUserData(bodyB));
+
+        if((a != nullptr) && (b != nullptr))
+        {
+            a->OnColliderEnd(b);
+            b->OnColliderEnd(a);
+        }
+    }
+
+
+    b2SensorEvents events = b2World_GetSensorEvents(worldID);
+    for(int i = 0; i < events.beginCount; i++)
+    {
+        b2SensorBeginTouchEvent ev = events.beginEvents[i];
+        b2ShapeId sensor  = ev.sensorShapeId;   // my
+        b2ShapeId visitor = ev.visitorShapeId;  // in
+
+        b2BodyId bodyA = b2Shape_GetBody(sensor);
+        b2BodyId bodyB = b2Shape_GetBody(visitor);
+
+        Entity *a = (Entity*)(b2Body_GetUserData(bodyA));
+        Entity *b = (Entity*)(b2Body_GetUserData(bodyB));
+
+        if((a != nullptr) && (b != nullptr))
+        {
+            a->OnTriggerEnter(b);
+            b->OnTriggerEnter(a);
+        }
+    }
+
+    for(int i = 0; i < events.endCount; i++)
+    {
+        b2SensorEndTouchEvent ev = events.endEvents[i];
+        b2ShapeId sensor  = ev.sensorShapeId;   // my
+        b2ShapeId visitor = ev.visitorShapeId;  // in
+
+        b2BodyId bodyA = b2Shape_GetBody(sensor);
+        b2BodyId bodyB = b2Shape_GetBody(visitor);
+
+        Entity *a = (Entity*)(b2Body_GetUserData(bodyA));
+        Entity *b = (Entity*)(b2Body_GetUserData(bodyB));
+
+        if((a != nullptr) && (b != nullptr))
+        {
+            a->OnTriggerEnd(b);
+            b->OnTriggerEnd(a);
+        }
+    }
+
+
+
+
 }
 

@@ -23,8 +23,11 @@ public:
     void Start()override;
     void Update()override;
 
+    virtual void OnTriggerEnter(Entity* other)override;
+    virtual void OnTriggerEnd(Entity* other)override;
 
-    virtual void OnCollisionEnter(Entity* other)override;
+    virtual void OnColliderEnter(Entity* other)override;
+    virtual void OnColliderEnd(Entity* other)override;
 
 };
 

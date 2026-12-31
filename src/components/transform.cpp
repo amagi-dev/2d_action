@@ -13,7 +13,7 @@ Transform::Transform(Actor* a) : Component(a)
 
 void Transform::Start()
 {
-    std::cout << "Transform::Start()" << std::endl;
+    // std::cout << "Transform::Start()" << std::endl;
 }
 
 void Transform::Update()
