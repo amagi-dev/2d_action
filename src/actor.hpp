@@ -17,11 +17,16 @@ private:
     std::vector<std::shared_ptr<Component>> components;
 public:
 
+    Actor *parent;
     std::vector<std::unique_ptr<Actor>> childs;
+
     Actor();
-
-
-    ~Actor() = default;
+    Actor(Actor *pa);
+    ~Actor()
+    {
+        parent = nullptr;
+        childs.clear();
+    }
 
     template<typename T>
     std::shared_ptr<T> AddComponent()
@@ -53,7 +58,7 @@ public:
 
     inline void AddChild()
     {
-        childs.push_back(std::make_unique<Actor>());
+        childs.push_back(std::make_unique<Actor>(this));
     }
 
     virtual void OnColliderEnter(Entity *other) override;

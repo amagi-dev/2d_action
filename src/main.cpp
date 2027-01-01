@@ -66,7 +66,6 @@ int main()
     }
 
 
-
     ray::SetWindowSize(windowSize.x,windowSize.y);
     ray::SetWindowPosition((3840 / 2) - (windowSize.x / 2),2160 / 2 - (windowSize.y / 2));          // set window size
 

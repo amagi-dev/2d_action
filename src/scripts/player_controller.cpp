@@ -43,8 +43,6 @@ void PlayerController::OnTriggerEnter(Entity* other)
     }
 }
 
-
-
 void PlayerController::OnTriggerEnd(Entity* other)
 {
     if(other->type == Entity::Type::Tile)

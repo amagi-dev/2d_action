@@ -16,6 +16,9 @@ public:
 
     b2Polygon shape;
 
+    glm::vec2 offset = glm::vec2(0,0);  // from center
+    glm::vec2 size = glm::vec2(0,0);    // from center helf
+
 
 };
 

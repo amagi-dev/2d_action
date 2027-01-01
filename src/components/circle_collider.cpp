@@ -32,7 +32,6 @@ void CircleCollider::Start()
     shapeDef.enableSensorEvents = true;     //
     shapeDef.enableHitEvents = true;        //
 
-
     // origin to center
     circle = (b2Circle){
     .center = { CELL_SCALED_SIZE / 2.0f,CELL_SCALED_SIZE / 2.0f },
@@ -40,7 +39,6 @@ void CircleCollider::Start()
 
     shapeID = b2CreateCircleShape(bodyID,&shapeDef,&circle);    // create collision
     b2Shape_SetFriction(shapeID,0.0f);
-
     b2Body_SetUserData(bodyID,actor);   // set user data
 }
 

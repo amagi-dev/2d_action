@@ -17,8 +17,14 @@ void Actor::Init()
 
 Actor::Actor() : Entity(Type::Actor)
 {
-
+    parent = nullptr;
 }
+
+Actor::Actor(Actor *pa) : Entity(Type::Actor),parent(pa)
+{
+    // std::cout<<"dddd    "<< pa<<std::endl;
+}
+
 
 void Actor::Start()
 {
@@ -26,12 +32,29 @@ void Actor::Start()
     {
         component->Start();
     }
+
+    // std::cout<<"start() "<<parent<<std::endl;
+
+    for(auto& child : childs)
+    {
+        child->Start();
+    }
 }
+
 void Actor::Update()
 {
+
+    // std::cout<<"actor::update start"<<std::endl;
     for(auto& component : components)
     {
         component->Update();
+    }
+
+    // std::cout<<"actor::update end"<<std::endl;
+    // std::cout<<"World step() start"<<std::endl;
+    for(auto& child : childs)
+    {
+        child->Update();
     }
 }
 
@@ -42,7 +65,6 @@ void Actor::RenderUpdate()
         component->RenderUpdate();
     }
 }
-
 
 void Actor::OnColliderEnter(Entity *other)
 {

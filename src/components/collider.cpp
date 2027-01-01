@@ -27,8 +27,24 @@ void Collider::Init()
 
 glm::vec2 Collider::getPosition()const
 {
-    b2Pos pos = b2Body_GetPosition(bodyID);
-    return glm::vec2(pos.x,pos.y);
+    if(actor->parent != nullptr)
+    {
+        // std::cout<<"Collider::getPosition() : actor->parent != nullptr"<<std::endl;
+
+        // b2Pos pos = b2Body_GetPosition(actor->parent->GetComponent<Collider>()->bodyID);
+        // return glm::vec2(pos.x,pos.y);
+
+
+        return glm::vec2(0,0);
+    }
+    else
+    {
+        // b2Pos pos = b2Body_GetPosition(bodyID);
+        // return glm::vec2(pos.x,pos.y);
+        return glm::vec2(0,0);
+    }
+
+
 }
 
 
@@ -39,7 +55,8 @@ void Collider::SetTrigger_Enable()
 
 void Collider::WorldUpdate()
 {
-    b2World_Step(Collider::worldID,1.0f / 60.0f,8);
+
+    b2World_Step(Collider::worldID,1.0f / 60.0f,6);
 
     b2ContactEvents contactEvents = b2World_GetContactEvents(worldID);
     for(int i = 0; i < contactEvents.beginCount; i++)
